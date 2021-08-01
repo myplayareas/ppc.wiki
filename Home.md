@@ -6,7 +6,7 @@ O Flask usa o padrão MTV (Model Template View) e com isso, nossa aplicação va
 
 Segue a estrutura base da aplicação com seus diretórios e arquivos mais importantes: 
 
-xxx
+![Estrutura do repositório da aplicação](https://github.com/myplayareas/ppc/blob/main/out/docs/app_tree_structure/app_tree_structure.png)
 
 As páginas html ficam na pasta template. Essas páginas html são renderizadas nos controladores via render_template(). Por exemplo, para exibir a tela de login: 
 
