@@ -12,7 +12,7 @@ Logo abaixo segue a figura que representa os pacotes e relacionamentos das princ
 
 ![Diagrama de Classes e Pacotes](https://github.com/myplayareas/ppc/blob/main/out/docs/architecture_overview/Class%20Diagram%20RepositoryAnalysis.png)
 
-As páginas html ficam na pasta template. Essas páginas html são renderizadas nos controladores via render_template(). Por exemplo, para exibir a tela de login o controlador main.py chama a login(): 
+As páginas html ficam na pasta template. Essas páginas html são renderizadas nos controladores via render_template(). Por exemplo, para exibir a tela de login o controlador main.py chama a função login(): 
 
 ```python:
 @bp.route('/login', methods=('GET', 'POST'))
