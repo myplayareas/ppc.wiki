@@ -8,8 +8,15 @@ Segue a estrutura base da aplicação com seus diretórios e arquivos mais impor
 
 ![Estrutura do repositório da aplicação](https://github.com/myplayareas/ppc/blob/main/out/docs/app_tree_structure/app_tree_structure.png)
 
-As páginas html ficam na pasta template. Essas páginas html são renderizadas nos controladores via render_template(). Por exemplo, para exibir a tela de login: 
+Logo abaixo segue a figura que representa os pacotes e relacionamentos das principais classes e componentes da aplicação: 
+
+![Diagrama de Classes e Pacotes](https://github.com/myplayareas/ppc/blob/main/out/docs/architecture_overview/Class%20Diagram%20RepositoryAnalysis.png)
+
+As páginas html ficam na pasta template. Essas páginas html são renderizadas nos controladores via render_template(). Por exemplo, para exibir a tela de login o controlador main.py chama a login(): 
 
 ```python:
-render_template("auth/login.html")
+@bp.route('/login', methods=('GET', 'POST'))
+def login():
+...
+   render_template("auth/login.html")
 ```
