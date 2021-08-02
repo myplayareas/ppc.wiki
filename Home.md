@@ -20,3 +20,7 @@ def login():
 ...
    render_template("auth/login.html")
 ```
+
+Cada usuário da aplicação pode registrar um ou vários repositórios git para serem cadastrados e analisados. A aplicação possui uma fila compartilhada que recebe todos os repositórios git de todos os usuários da aplicação. Logo abaixo segue a figura que representa o fluxo de cadastro de repositórios git pelos seus usuários. 
+
+![Diagrama de Sequência do fluxo de cadastro de repositório(s)](https://github.com/myplayareas/ppc/blob/main/out/docs/sequence%20cadastrar%20repositorio/sequence%20cadastrar%20repositorio.png)
