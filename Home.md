@@ -1,31 +1,67 @@
-# Construindo a aplicação Web
+# Building the Web Application
 
-Optei por escolher o microframework Flask por que é um framework mais simples e exige um menor conjunto de dependências e bibliotecas para trabalhar com o ambiente http para request e response. 
+I chose to choose the Flask microframework because it is a simpler framework and requires a smaller set of dependencies and libraries to work with the http environment for request and response.
 
-O Flask usa o padrão MTV (Model Template View) e com isso, nossa aplicação vai seguir as convenções recomendadas pelo Flask. 
+Flask uses the MTV (Model Template View) standard and with that, our application will follow the conventions recommended by Flask.
 
-Segue a estrutura base da aplicação com seus diretórios e arquivos mais importantes: 
+Here is a base application structure with its most important directories and files:
 
-![Estrutura do repositório da aplicação](https://github.com/myplayareas/ppc/blob/main/out/docs/app_tree_structure/app_tree_structure.png)
+```bash
+.
+├── run.py
+├── setvariables.sh
+├── msr
+│   ├── __init__.py
+│   ├── routes.py
+│   ├── forms.py
+│   ├── dao.py
+│   ├── handler_threads.py
+│   ├── handler_files.py
+│   ├── msr.db
+│   ├── static
+│   │   ├── img
+│   │   │   └── repository.png
+│   │   ├── jsonview.bundle.css
+│   │   ├── jsonview.bundle.js
+│   │   ├── repositories
+│   │   │   ├── user 1
+│   │   │   │   ├── ...
+│   │   │   └── user n
+│   │   └── uploads
+│   └── templates
+│       ├── base.html
+│       ├── home.html
+│       ├── authenticate
+│       │   ├── register.html
+│       │   └── login.html
+│       ├── user
+│       │   ├── profile.html
+│       │   └── msr.html (dashboard.html)
+│       ├── repository
+│       │   ├── criar.html
+│       │   ├── repository.html
+│       │   └── analisado.html 
+│	├── ...
+├── docs
+│   ├── diagrams
+│   │   ├── out
+│   │   │       └── ...
+│   │   └── src
+│   │       ├── ...
+│   └── ui
+│       ├── ...
+└── ...
+```
 
-Logo abaixo segue a figura que representa os pacotes e relacionamentos das principais classes e componentes da aplicação: 
+Below is the figure that represents the packages and relationships of the main application classes and components
 
 ![Diagrama de Classes e Pacotes](https://github.com/myplayareas/ppc/blob/main/out/docs/architecture_overview/Class%20Diagram%20RepositoryAnalysis.png)
 
-As páginas html ficam na pasta template. Essas páginas html são renderizadas nos controladores via render_template(). Por exemplo, para exibir a tela de login o controlador main.py chama a função login(): 
-
-```python:
-@bp.route('/login', methods=('GET', 'POST'))
-def login():
-...
-   render_template("auth/login.html")
-```
-
-Cada usuário da aplicação pode registrar um ou vários repositórios git para serem cadastrados e analisados. A aplicação possui uma fila compartilhada que recebe todos os repositórios git de todos os usuários da aplicação. Assim que o(s) repositório(s) e/são enfileirados eles também são salvos no banco com o status de registrado. Logo abaixo segue a figura que representa o fluxo de cadastro de repositórios git pelos seus usuários. 
+Each application user can register one or several git repositories to be registered and analyzed. The application has a shared queue that receives all git repositories from all users of the application. As soon as the repository(s) are queued they are also saved in the data base with the registered status. Below is the figure that represents the flow of registration of git repositories by their users.
 
 ![Diagrama de Sequência do fluxo de cadastro de repositório(s)](https://github.com/myplayareas/ppc/blob/main/out/docs/sequence%20cadastrar%20repositorio/sequence%20cadastrar%20repositorio.png)
 
-A aplicação implementa um consumidor que analisa a fila compartilhada de repositórios. Caso tenha pelo menos um repositório enfileirado, o processo consumidor remove o repositório da fila e faz as ações de cloning, análise dos commits e atualiza o status do repositório no banco como analisado. Também existe uma fila auxiliar que guarda os detalhes das análises de cada repositório para logo depois ser gerado um arquivo JSON e salvo no file system. Logo abaixo segue a figura que representa o fluxo de consumo de repositório da fila.
+The application implements a consumer that analyzes the shared repository queue. If you have at least one repository queued, the consumer process removes the repository from the queue and performs cloning actions, analyzing commits and updating the status of the repository in the database as analyzed. There is also an auxiliary queue that stores the details of the analysis of each repository, so that a JSON file is then generated and saved in the file system. Below is the figure that represents the queue's repository consumption flow.
 
 ![Diagrama de Sequência do fluxo de análise de repositório(s](https://github.com/myplayareas/ppc/blob/main/out/docs/sequence%20analisar%20repositorio/sequence%20analisar%20repositorio.png)
 
